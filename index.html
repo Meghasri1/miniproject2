@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1 class="page-title">Course Explorer</h1>
+
+  <!-- TOP: Load JSON -->
+  <section class="load-section">
+    <h2>Load Courses (JSON)</h2>
+    <input type="file" id="file-input" accept="application/json">
+    <button id="load-btn">Load Courses</button>
+    <p id="status-msg" class="status"></p>
+    <p id="error-msg" class="error"></p>
+  </section>
+
+  <!-- FILTER + SORT BAR -->
+  <section class="filter-sort-section">
+    <h2>Sort and Filter</h2>
+
+    <label>
+      Department:
+      <select id="filter-department">
+        <option value="">All</option>
+      </select>
+    </label>
+
+    <label>
+      Level:
+      <select id="filter-level">
+        <option value="">All</option>
+      </select>
+    </label>
+
+    <label>
+      Credits:
+      <select id="filter-credits">
+        <option value="">All</option>
+      </select>
+    </label>
+
+    <label>
+      Instructor:
+      <select id="filter-instructor">
+        <option value="">All</option>
+      </select>
+    </label>
+
+    <label>
+      Sort By:
+      <select id="sort-select">
+        <option value="">None</option>
+        <option value="id-asc">ID (A–Z)</option>
+        <option value="id-desc">ID (Z–A)</option>
+        <option value="title-asc">Title (A–Z)</option>
+        <option value="title-desc">Title (Z–A)</option>
+        <option value="semester-asc">Semester (Earliest first)</option>
+        <option value="semester-desc">Semester (Latest first)</option>
+      </select>
+    </label>
+  </section>
+
+  <!-- MAIN CONTENT: list on left, details on right -->
+  <main class="main-layout">
+    <section class="list-section">
+      <ul id="course-list" class="course-list"></ul>
+    </section>
+
+    <section class="details-section">
+      <div id="course-details" class="course-details">
+        <p>Select a course to see details.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
